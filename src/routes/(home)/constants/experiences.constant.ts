@@ -10,7 +10,7 @@ export const EXPERIENCES: IExperience[] = [
 		tags: ['React', 'TypeScript', 'Go', 'Kotlin'],
 		description: [
 			'Worked on cross-platform projects that unlocked over <b>$34M</b> in revenue',
-			'Collaborated on a Uber Eats feature that increased the <b>CTR</b> on one ad surface by approximately <b>60%</b>.',
+			'Collaborated on a Uber Eats feature that increased the <b>CTR</b> on one ad surface by approximately <b>85%</b>.',
 			'Delivered a full-stack Web project enhancing metrics tracking, with an estimated <b>$1M</b> impact over a 12-month forecast.',
 			'Built observability dashboards, implemented alert systems, and handled on-call rotations to monitor rollouts, detect incidents faster, and mitigate issues in ads-related operations.',
 			'Performed code reviews and ran <b>A/B</b> tests to ensure technical quality, validate hypotheses, and drive improvements in user experience and ad performance.',
