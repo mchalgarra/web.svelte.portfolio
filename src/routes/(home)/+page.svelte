@@ -62,6 +62,10 @@
 	}
 </script>
 
+<svelte:head>
+	<link rel="canonical" href="https://mchalgarra.com/" />
+</svelte:head>
+
 <svelte:window onscroll={handleScroll} />
 
 <svelte:body onmousemove={handleMouseMove} />

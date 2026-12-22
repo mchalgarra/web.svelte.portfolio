@@ -112,6 +112,28 @@ The deployment script:
 2. Pushes it to Google Artifact Registry
 3. Deploys to Cloud Run
 
+## SEO and canonical domain
+
+The canonical public URL is `https://mchalgarra.com/`. The homepage declares it in its server-rendered head, and `static/robots.txt` and `static/sitemap.xml` provide crawl discovery. The server hook redirects requests for `www.mchalgarra.com` that reach SvelteKit to the HTTPS apex with a permanent 308, preserving the path and query string.
+
+Cloud Run or an upstream proxy may serve redirects before the application is reached. Static assets can also bypass SvelteKit hooks. To canonicalize every URL in one hop, configure the edge (for example, a Google Cloud external Application Load Balancer) to permanently redirect HTTP and the WWW host to the HTTPS apex. Do not set a redirect for the HTTPS apex itself. No DNS or Cloud Run infrastructure change is performed by this code.
+
+After deployment, verify:
+
+```bash
+curl -I https://mchalgarra.com/
+# 200
+curl -I https://www.mchalgarra.com/
+# 308 (or 301 at the edge), Location: https://mchalgarra.com/
+curl -I https://mchalgarra.com/robots.txt
+# 200
+curl -I https://mchalgarra.com/sitemap.xml
+# 200
+curl -fsS https://mchalgarra.com/ | grep -o 'rel="canonical"[^>]*'
+```
+
+Submit `https://mchalgarra.com/sitemap.xml` in Google Search Console and inspect the HTTPS apex URL before requesting indexing.
+
 ## 📁 Project Structure
 
 ```
